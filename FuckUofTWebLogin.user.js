@@ -5,7 +5,7 @@
 // @description  Automatically fill in username and password for U of T weblogin portal.
 // @author       kev1nweng
 // @license      AGPL-3.0
-// @match        https://idpz.utorauth.utoronto.ca/idp/profile/SAML2/Redirect/SSO
+// @match        https://idpz.utorauth.utoronto.ca/idp/profile/SAML2/Redirect/SSO*
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_registerMenuCommand
