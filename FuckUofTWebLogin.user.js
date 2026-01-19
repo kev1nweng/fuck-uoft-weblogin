@@ -31,9 +31,18 @@
   });
 
   const checkInterval = setInterval(() => {
+    const errorMsg =
+      document.body.innerText.includes("Your username or password is wrong.") ||
+      document.body.innerText.includes("Your account is locked");
     const usernameInput = document.getElementById("username");
     const passwordInput = document.getElementById("password");
     const loginButton = document.getElementById("login-btn");
+
+    if (errorMsg) {
+      console.log("FuckUofTWebLogin: Login failed. Stopping auto-login.");
+      clearInterval(checkInterval);
+      return;
+    }
 
     if (usernameInput && passwordInput && loginButton) {
       clearInterval(checkInterval);
@@ -42,7 +51,9 @@
         passwordInput.value = credentials.password;
         loginButton.click();
       } else {
-        console.log("FuckUofTWebLogin: Please use the Userscript menu to set your username and password.");
+        const msg = "FuckUofTWebLogin: Please use the Userscript menu to set your username and password.";
+        console.log(msg);
+        alert(msg);
       }
     }
   }, 500);
